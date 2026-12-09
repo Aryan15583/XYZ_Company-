@@ -6,6 +6,7 @@ import { lineLimit, useCart } from "./CartContext";
 import { useCurrency } from "./CurrencyContext";
 import { getPublicConfig } from "@/lib/public-config";
 import { Icon } from "./Icon";
+import { productPath } from "@/lib/seo";
 
 export function CartPageClient() {
   const { items, removeFromCart, updateQty, subtotalUsd } = useCart();
@@ -73,6 +74,7 @@ export function CartPageClient() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hasItems, Math.round(subtotalUsd * 100)]);
 
+  const itemCount = items.reduce((n, i) => n + i.qty, 0);
   const discount = subtotalUsd * (discountPercent / 100);
   const afterDiscount = subtotalUsd - discount;
 
@@ -82,12 +84,13 @@ export function CartPageClient() {
         <section className="cart-main" aria-labelledby="cart-heading">
           <h1 id="cart-heading" className="page-title">Your Cart</h1>
           <div className="cart-empty">
-            <div className="cart-empty-icon"><Icon name="bag" size={40} /></div>
+            <div className="cart-empty-icon"><Icon name="gem" size={40} /></div>
             <h2>Your cart is empty</h2>
-            <p>Add some products to get started.</p>
-            <Link href="/shop" className="btn btn-primary" aria-label="Continue shopping">
-              Continue Shopping
-            </Link>
+            <p>Find a crystal that speaks to you: bracelets, pendants, rings and more.</p>
+            <div className="cart-empty-actions">
+              <Link href="/shop" className="btn btn-primary">Shop the Collection</Link>
+              <Link href="/guides" className="btn btn-outline">Find Your Crystal</Link>
+            </div>
           </div>
         </section>
       </div>
@@ -97,65 +100,61 @@ export function CartPageClient() {
   return (
     <div className="container cart-layout">
       <section className="cart-main" aria-labelledby="cart-heading">
-        <h1 id="cart-heading" className="page-title">Your Cart</h1>
+        <div className="cart-heading-row">
+          <h1 id="cart-heading" className="page-title">Your Cart</h1>
+          <span className="cart-count-pill">{itemCount} item{itemCount === 1 ? "" : "s"}</span>
+        </div>
 
-        <table className="cart-table" aria-label="Cart items">
-          <thead>
-            <tr>
-              <th scope="col">Product</th>
-              <th scope="col">Price</th>
-              <th scope="col">Quantity</th>
-              <th scope="col">Subtotal</th>
-              <th scope="col"><span className="sr-only">Remove</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            {items.map((item) => (
-              <tr className="cart-row" key={item.id}>
-                <td className="cart-product-cell">
+        <ul className="cart-items" aria-label="Cart items">
+          {items.map((item) => {
+            const limit = lineLimit(item.stock);
+            return (
+              <li className="cart-item-card" key={item.id}>
+                <Link href={productPath(item.id)} className="cart-item-thumb" aria-label={`View ${item.name}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={item.imageUrl || "/assets/placeholder.svg"} alt="" className="cart-item-img" width={80} height={80} />
-                  <div className="cart-item-info">
-                    <span className="cart-item-name">{item.name}</span>
-                    
-                  </div>
-                </td>
-                <td className="cart-price">{format(item.priceUsd)}</td>
-                <td className="cart-qty-cell">
-                  <div className="quantity-control">
-                    <button className="qty-btn qty-minus" aria-label={`Decrease quantity of ${item.name}`} onClick={() => updateQty(item.id, item.qty - 1)}>−</button>
-                    <input
-                      type="number"
-                      className="qty-input cart-qty"
-                      value={item.qty}
-                      min={1}
-                      max={lineLimit(item.stock)}
-                      aria-label={`Quantity of ${item.name}`}
-                      onChange={(e) => updateQty(item.id, Math.max(1, Math.min(lineLimit(item.stock), parseInt(e.target.value) || 1)))}
-                    />
-                    <button
-                      className="qty-btn qty-plus"
-                      aria-label={`Increase quantity of ${item.name}`}
-                      disabled={item.qty >= lineLimit(item.stock)}
-                      onClick={() => updateQty(item.id, item.qty + 1)}
-                    >
-                      +
+                  <img src={item.imageUrl || "/assets/placeholder.svg"} alt="" width={112} height={112} />
+                </Link>
+                <div className="cart-item-body">
+                  <div className="cart-item-top">
+                    <Link href={productPath(item.id)} className="cart-item-name">{item.name}</Link>
+                    <button className="cart-remove-btn" aria-label={`Remove ${item.name} from cart`} onClick={() => removeFromCart(item.id)}>
+                      <Icon name="close" size={16} />
                     </button>
                   </div>
-                  {item.qty >= lineLimit(item.stock) && (
+                  <p className="cart-item-unit">{format(item.priceUsd)} each</p>
+                  <div className="cart-item-bottom">
+                    <div className="quantity-control">
+                      <button className="qty-btn qty-minus" aria-label={`Decrease quantity of ${item.name}`} onClick={() => updateQty(item.id, item.qty - 1)}>−</button>
+                      <input
+                        type="number"
+                        className="qty-input cart-qty"
+                        value={item.qty}
+                        min={1}
+                        max={limit}
+                        aria-label={`Quantity of ${item.name}`}
+                        onChange={(e) => updateQty(item.id, Math.max(1, Math.min(limit, parseInt(e.target.value) || 1)))}
+                      />
+                      <button
+                        className="qty-btn qty-plus"
+                        aria-label={`Increase quantity of ${item.name}`}
+                        disabled={item.qty >= limit}
+                        onClick={() => updateQty(item.id, item.qty + 1)}
+                      >
+                        +
+                      </button>
+                    </div>
+                    <span className="cart-item-total">{format(item.priceUsd * item.qty)}</span>
+                  </div>
+                  {item.qty >= limit && (
                     <p className="qty-limit" role="status">
                       {item.stock !== undefined && item.stock < 10 ? `Only ${item.stock} in stock` : "Max 10 per order"}
                     </p>
                   )}
-                </td>
-                <td className="cart-subtotal">{format(item.priceUsd * item.qty)}</td>
-                <td className="cart-remove-cell">
-                  <button className="cart-remove-btn" aria-label={`Remove ${item.name} from cart`} onClick={() => removeFromCart(item.id)}>✕</button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
 
         <div className="cart-actions">
           <Link href="/shop" className="btn btn-ghost" aria-label="Continue shopping">← Continue Shopping</Link>
@@ -238,7 +237,13 @@ export function CartPageClient() {
           <Icon name="lock" size={16} /> Proceed to Checkout
         </Link>
 
-        <p className="security-note"><Icon name="lock" size={16} /> Pay by Cash on Delivery, Bank Transfer, UPI/GPay, or card (Visa/Mastercard) at checkout.</p>
+        <ul className="summary-trust" aria-label="Why shop with us">
+          <li><Icon name="lock" size={16} /> Secure checkout</li>
+          <li><Icon name="returns" size={16} /> 7-day returns</li>
+          <li><Icon name="truck" size={16} /> Tracked shipping</li>
+          <li><Icon name="gem" size={16} /> Genuine stones</li>
+        </ul>
+        <p className="security-note">Pay by Cash on Delivery, Bank Transfer, UPI/GPay, or card (Visa/Mastercard) at checkout.</p>
 
         <p className="cart-policy-note">
           <Link href="/returns">7-day returns</Link> · <Link href="/returns#shipping">Shipping info</Link>

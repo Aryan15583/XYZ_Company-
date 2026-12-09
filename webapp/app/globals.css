@@ -4835,3 +4835,82 @@ html.lenis, html.lenis body { scroll-behavior: auto !important; }
   :root:not([data-theme="light"]) .tabbar-item.is-active { color: var(--brand-gold); }
 }
 @media (prefers-reduced-motion: reduce) { .tabbar { transition: none; } }
+
+/* =============================================================
+   CART PAGE
+   ============================================================= */
+.cart-layout { grid-template-columns: minmax(0, 1fr) 380px; gap: clamp(1.5rem, 4vw, 3rem); padding-block: var(--space-6) var(--space-12); }
+.cart-heading-row { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-6); }
+.cart-heading-row .page-title { margin: 0; }
+.cart-count-pill { padding: 5px 12px; border-radius: 9999px; background: var(--bg-surface-2); font-size: 0.85rem; font-weight: 700; color: var(--text-body); }
+
+/* Items as cards (no table, so it fits any screen) */
+.cart-items { list-style: none; padding: 0; margin: 0 0 var(--space-5); display: grid; gap: var(--space-4); }
+.cart-item-card {
+  display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--space-5); align-items: center;
+  padding: var(--space-4); border-radius: 22px; background: var(--card-bg); border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.cart-item-card:hover { border-color: var(--orn-soft); }
+.cart-item-thumb { display: block; border-radius: 16px; overflow: hidden; aspect-ratio: 1; background: var(--bg-surface-2); }
+.cart-item-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(.2,.7,.2,1); }
+.cart-item-card:hover .cart-item-thumb img { transform: scale(1.05); }
+.cart-item-body { min-width: 0; display: grid; gap: 6px; }
+.cart-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
+.cart-item-name { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 600; line-height: 1.2; color: var(--text-primary); text-decoration: none; }
+.cart-item-name:hover { color: var(--text-link); }
+.cart-item-unit { margin: 0; font-size: 0.9rem; color: var(--text-muted); }
+.cart-item-bottom { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; margin-top: 4px; }
+.cart-item-bottom .quantity-control { border-radius: 9999px; overflow: hidden; }
+.cart-item-bottom .qty-btn { width: 38px; height: 38px; }
+.cart-item-bottom .qty-input { width: 44px; height: 38px; }
+.cart-item-total { font-family: var(--font-heading); font-size: 1.3rem; font-weight: 700; color: var(--text-primary); }
+.cart-item-card .qty-limit { margin: 0; }
+.cart-remove-btn {
+  flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid var(--card-border); background: transparent; color: var(--text-muted); cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+.cart-remove-btn:hover { color: var(--color-error); border-color: var(--color-error); background: var(--color-error-bg); }
+
+/* Coupon */
+.coupon-section { border-radius: 22px; background: var(--card-bg); border: 1px dashed var(--orn-soft); box-shadow: none; padding: var(--space-5); }
+.coupon-title { font-family: var(--font-heading); }
+.coupon-form .form-input { border-radius: 9999px; padding-inline: 1.1rem; }
+
+/* Summary: card with the brand stripe; stays in view on desktop */
+.cart-summary {
+  position: sticky; top: calc(var(--header-height) + var(--space-4)); overflow: hidden;
+  border-radius: 22px; background: var(--card-bg); border: 1px solid var(--card-border); box-shadow: var(--card-shadow-hover);
+}
+.cart-summary::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, #00a9a5, #f4b400, #b87333); }
+.summary-title { font-family: var(--font-heading); }
+.free-ship-progress { padding: var(--space-3) var(--space-4); border-radius: 14px; background: var(--bg-surface-2); margin-bottom: var(--space-4); }
+.free-ship-bar > span { background: linear-gradient(90deg, #00a9a5, #f4b400); }
+.summary-total dd strong { font-family: var(--font-heading); font-size: 1.5rem; }
+.checkout-btn { min-height: 54px; }
+.summary-trust { list-style: none; padding: 0; margin: var(--space-4) 0 var(--space-2); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.summary-trust li { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 12px; background: var(--bg-surface-2); font-size: 0.8rem; font-weight: 600; color: var(--text-body); }
+.summary-trust .icon { color: var(--brand-amethyst); flex: none; }
+.security-note { display: block; text-align: center; font-size: 0.78rem; }
+
+/* Empty cart */
+.cart-empty { border-radius: 24px; background: radial-gradient(circle at 50% 0%, var(--section-wash-b), transparent 60%), var(--card-bg); border: 1px solid var(--card-border); padding: clamp(2.5rem, 7vw, 5rem) var(--space-6); }
+.cart-empty-icon { display: inline-grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; margin-bottom: var(--space-4); background: radial-gradient(circle at 30% 30%, rgba(244, 180, 0, 0.25), rgba(0, 169, 165, 0.12)); color: var(--brand-amethyst); }
+.cart-empty h2 { font-family: var(--font-heading); }
+.cart-empty-actions { display: flex; gap: var(--space-3); justify-content: center; flex-wrap: wrap; margin-top: var(--space-5); }
+
+/* Tablets & phones: one column, items first, summary after */
+@media (max-width: 1024px) {
+  .cart-layout { grid-template-columns: minmax(0, 1fr); }
+  .cart-summary { position: relative; top: auto; order: 0; }
+}
+@media (max-width: 600px) {
+  .cart-item-card { grid-template-columns: 84px minmax(0, 1fr); gap: var(--space-3); padding: var(--space-3); border-radius: 18px; }
+  .cart-item-name { font-size: 1.05rem; }
+  .cart-item-total { font-size: 1.1rem; }
+  .cart-item-bottom .qty-btn { width: 34px; height: 34px; }
+  .cart-item-bottom .qty-input { width: 38px; height: 34px; }
+  .coupon-form { flex-wrap: wrap; }
+  .coupon-form .btn { flex: 1 1 100%; }
+}
