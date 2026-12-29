@@ -27,7 +27,7 @@ export function CartPageClient() {
     });
   }, []);
 
-  type CouponResult = { valid: boolean; discountPercent?: number; message?: string };
+  type CouponResult = { valid: boolean; discountPercent?: number; message?: string; minOrderUsd?: number };
 
   async function fetchCouponCheck(code: string): Promise<CouponResult> {
     const res = await fetch("/api/coupons/validate", {
@@ -47,7 +47,10 @@ export function CartPageClient() {
     } else {
       setDiscountPercent(0);
       sessionStorage.removeItem("arvinaCrystal_coupon");
-      setCouponFeedback({ message: `✕ ${data.message || "Invalid coupon code."}`, ok: false });
+      setCouponFeedback({
+        message: `✕ ${data.minOrderUsd ? `This coupon needs an order of at least ${format(data.minOrderUsd)}.` : data.message || "Invalid coupon code."}`,
+        ok: false,
+      });
     }
   }
 
