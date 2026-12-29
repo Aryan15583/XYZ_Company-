@@ -17,13 +17,13 @@ export function CartPageClient() {
   const [discountPercent, setDiscountPercent] = useState(0);
   const [applying, setApplying] = useState(false);
   const [freeShippingThreshold, setFreeShippingThreshold] = useState(50);
-  const [onlinePay, setOnlinePay] = useState({ cashfree: false, paypal: false });
+  const [onlinePay, setOnlinePay] = useState({ cashfree: false, paypal: false, cod: true, bank: false });
 
   useEffect(() => {
     getPublicConfig().then((d) => {
       if (!d) return;
       setFreeShippingThreshold(d.freeShippingThresholdUsd ?? 50);
-      setOnlinePay({ cashfree: d.cashfreeEnabled || d.razorpayEnabled, paypal: !!d.paypalClientId });
+      setOnlinePay({ cashfree: d.cashfreeEnabled || d.razorpayEnabled, paypal: !!d.paypalClientId, cod: d.codEnabled !== false, bank: !!d.bankTransferEnabled });
     });
   }, []);
 
@@ -252,7 +252,7 @@ export function CartPageClient() {
           <li><Icon name="truck" size={16} /> Tracked shipping</li>
           <li><Icon name="gem" size={16} /> Genuine stones</li>
         </ul>
-        <p className="security-note">Pay by {[onlinePay.cashfree && "UPI, Google Pay or card", onlinePay.paypal && "PayPal", "Cash on Delivery", "bank transfer"].filter(Boolean).join(", ").replace(/, ([^,]*)$/, " or $1")} at checkout.</p>
+        <p className="security-note">Pay by {[onlinePay.cashfree && "UPI, Google Pay, card", onlinePay.paypal && "PayPal", onlinePay.bank && "bank transfer", onlinePay.cod && "Cash on Delivery"].filter(Boolean).join(", ").replace(/, ([^,]*)$/, " or $1")} at checkout.</p>
 
         <p className="cart-policy-note">
           <Link href="/returns">7-day returns</Link> · <Link href="/shipping">Shipping info</Link>

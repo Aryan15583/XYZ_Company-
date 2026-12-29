@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getSiteConfig } from "@/lib/site-config";
+import { getSiteConfig, isPaymentMethodOn } from "@/lib/site-config";
 import { isCashfreeConfigured } from "@/lib/cashfree";
 import { isRazorpayConfigured, razorpayMode } from "@/lib/razorpay";
 import { publicFreeGifts } from "@/lib/free-gifts";
@@ -10,10 +10,13 @@ import { publicFreeGifts } from "@/lib/free-gifts";
 export async function GET() {
   const [config, freeGifts] = await Promise.all([getSiteConfig(), publicFreeGifts()]);
   return NextResponse.json({
-    paypalClientId: process.env.PAYPAL_CLIENT_ID || null,
-    cashfreeEnabled: isCashfreeConfigured(),
+    // Only methods switched on in Admin → Settings (and, for gateways, set up).
+    codEnabled: isPaymentMethodOn(config, "cod"),
+    bankTransferEnabled: isPaymentMethodOn(config, "bank_transfer"),
+    paypalClientId: isPaymentMethodOn(config, "paypal") ? process.env.PAYPAL_CLIENT_ID || null : null,
+    cashfreeEnabled: isPaymentMethodOn(config, "cashfree", isCashfreeConfigured()),
     cashfreeMode: process.env.CASHFREE_MODE === "production" ? "production" : "sandbox",
-    razorpayEnabled: isRazorpayConfigured(),
+    razorpayEnabled: isPaymentMethodOn(config, "razorpay", isRazorpayConfigured()),
     razorpayMode: isRazorpayConfigured() ? razorpayMode() : null,
     storeName: config.storeName,
     standardShippingUsd: config.standardShippingUsd,
