@@ -230,6 +230,8 @@ export const adminReviewStatusSchema = z.object({
 export const adminSiteConfigSchema = z.object({
   storeName: z.string().min(1).max(120).optional(),
   supportEmail: z.string().email().optional(),
+  bccCustomerEmails: z.boolean().optional(),
+  bccEmail: z.union([z.literal(""), z.string().trim().email("Copy (BCC) email must be a valid email address.")]).optional(),
   standardShippingUsd: z.number().min(0).optional(),
   expressShippingUsd: z.number().min(0).optional(),
   freeShippingThresholdUsd: z.number().min(0).optional(),

@@ -8,6 +8,8 @@ import { useAdminCurrency } from "@/components/admin/AdminCurrency";
 type SiteConfig = {
   storeName: string;
   supportEmail: string;
+  bccCustomerEmails: boolean;
+  bccEmail: string;
   standardShippingUsd: number;
   expressShippingUsd: number;
   freeShippingThresholdUsd: number;
@@ -93,6 +95,37 @@ export default function AdminSettingsPage() {
               <div className="form-group">
                 <label className="form-label">Support Email</label>
                 <input className="form-input" value={config.supportEmail} onChange={(e) => setConfig({ ...config, supportEmail: e.target.value })} />
+              </div>
+              <div className="form-full">
+                <div>
+                  <label className="form-label" htmlFor="bcc-email">Copies of customer emails</label>
+                  <div className="toggle-wrap" style={{ marginTop: 0, marginBottom: 8 }}>
+                    <button
+                      type="button"
+                      className={`toggle ${config.bccCustomerEmails !== false ? "on" : ""}`}
+                      aria-pressed={config.bccCustomerEmails !== false}
+                      aria-label="Send me a hidden copy (BCC) of customer emails"
+                      onClick={() => setConfig({ ...config, bccCustomerEmails: config.bccCustomerEmails === false })}
+                    />
+                    <span className="toggle-label">Send me a hidden copy (BCC) of customer emails</span>
+                  </div>
+                  {config.bccCustomerEmails !== false && (
+                    <>
+                      <input
+                        id="bcc-email"
+                        className="form-input"
+                        type="email"
+                        value={config.bccEmail || ""}
+                        placeholder={config.supportEmail || "you@example.com"}
+                        onChange={(e) => setConfig({ ...config, bccEmail: e.target.value })}
+                      />
+                      <p className="form-hint">
+                        Order confirmations and order status updates are copied here; customers don&apos;t see this
+                        address. Leave empty to use the Support Email ({config.supportEmail || "not set"}).
+                      </p>
+                    </>
+                  )}
+                </div>
               </div>
               <MoneyField
                 id="ship-standard"

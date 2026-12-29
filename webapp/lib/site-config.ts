@@ -19,6 +19,9 @@ export type SiteConfig = {
   // Which payment methods checkout offers (Admin → Settings). An online
   // gateway also needs its keys set in Vercel before it can be shown.
   paymentMethods: PaymentMethodSwitches;
+  // Hidden copy (BCC) of customer order emails. Empty = Support Email.
+  bccCustomerEmails: boolean;
+  bccEmail: string;
 };
 
 export const PAYMENT_METHOD_IDS = ["cod", "razorpay", "cashfree", "paypal", "bank_transfer"] as const;
@@ -36,6 +39,8 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   announcementText: "",
   announcementLink: "",
   paymentMethods: { cod: true, razorpay: true, cashfree: false, paypal: false, bank_transfer: false },
+  bccCustomerEmails: true,
+  bccEmail: "",
 };
 
 const SITE_CONFIG_KEY = "site_config";
