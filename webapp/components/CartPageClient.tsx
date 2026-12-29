@@ -19,7 +19,9 @@ export function CartPageClient() {
 
   useEffect(() => {
     getPublicConfig().then((d) => {
-      if (d) setFreeShippingThreshold(d.freeShippingThresholdUsd ?? 50);
+      if (!d) return;
+      setFreeShippingThreshold(d.freeShippingThresholdUsd ?? 50);
+      setOnlinePay({ cashfree: d.cashfreeEnabled || d.razorpayEnabled, paypal: !!d.paypalClientId });
     });
   }, []);
 
@@ -243,7 +245,7 @@ export function CartPageClient() {
           <li><Icon name="truck" size={16} /> Tracked shipping</li>
           <li><Icon name="gem" size={16} /> Genuine stones</li>
         </ul>
-        <p className="security-note">Pay by Cash on Delivery, Bank Transfer, UPI/GPay, or card (Visa/Mastercard) at checkout.</p>
+        <p className="security-note">Pay by {[onlinePay.cashfree && "UPI, Google Pay or card", onlinePay.paypal && "PayPal", "Cash on Delivery", "bank transfer"].filter(Boolean).join(", ").replace(/, ([^,]*)$/, " or $1")} at checkout.</p>
 
         <p className="cart-policy-note">
           <Link href="/returns">7-day returns</Link> · <Link href="/returns#shipping">Shipping info</Link>

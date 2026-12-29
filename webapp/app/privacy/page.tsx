@@ -93,7 +93,15 @@ export default function PrivacyPage() {
             </section>
 
             <section id="data-sharing"><h2>5. Data Sharing</h2>
-              <p>We do not sell your personal data. We share data only with shipping carriers to fulfil delivery, an email service provider to send confirmations, and legal authorities where required by law.</p>
+              <p>We do not sell your personal data. We share it only with the service providers who help us run the shop, and only what each one needs:</p>
+              <ul>
+                <li><strong>Payments:</strong> Cashfree Payments, Razorpay and PayPal, to process your payment</li>
+                <li><strong>Hosting and database:</strong> Vercel and Neon, which host this website and its data</li>
+                <li><strong>Email:</strong> Google (Gmail), to send order confirmations and replies</li>
+                <li><strong>Delivery:</strong> shipping carriers, to deliver your order</li>
+                <li><strong>Analytics:</strong> Google Analytics, only if you accept analytics cookies</li>
+                <li><strong>Authorities:</strong> where the law requires it</li>
+              </ul>
             </section>
 
             <section id="cookies"><h2>6. Cookies</h2>
