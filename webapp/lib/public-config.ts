@@ -1,6 +1,9 @@
 // Client-side: the public /api/config payload, fetched once per page load and
 // shared by every component that needs it (currency rates, shipping threshold,
 // announcement bar…) instead of each one making its own request.
+// A free-gift tier: orders worth at least minInr (after coupon, before shipping) get the gift.
+export type PublicFreeGift = { minInr: number; gift: string; image: string | null };
+
 export type PublicConfig = {
   paypalClientId: string | null;
   cashfreeEnabled: boolean;
@@ -14,6 +17,7 @@ export type PublicConfig = {
   exchangeRates: Record<string, number>;
   announcementText: string;
   announcementLink: string;
+  freeGifts: PublicFreeGift[];
 };
 
 let pending: Promise<PublicConfig | null> | null = null;

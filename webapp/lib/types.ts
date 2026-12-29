@@ -60,5 +60,6 @@ export type OrderDTO = {
   paymentReference: string | null;
   trackingNumber: string | null;
   carrier: string | null;
+  freeGift: string | null;
   date: string;
 };

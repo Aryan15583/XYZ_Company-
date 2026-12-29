@@ -7,6 +7,7 @@ import { useCurrency } from "./CurrencyContext";
 import { getPublicConfig } from "@/lib/public-config";
 import { Icon } from "./Icon";
 import { productPath } from "@/lib/seo";
+import { FreeGiftNotice } from "./FreeGiftNotice";
 
 export function CartPageClient() {
   const { items, removeFromCart, updateQty, subtotalUsd } = useCart();
@@ -16,6 +17,7 @@ export function CartPageClient() {
   const [discountPercent, setDiscountPercent] = useState(0);
   const [applying, setApplying] = useState(false);
   const [freeShippingThreshold, setFreeShippingThreshold] = useState(50);
+  const [onlinePay, setOnlinePay] = useState({ cashfree: false, paypal: false });
 
   useEffect(() => {
     getPublicConfig().then((d) => {
@@ -211,6 +213,8 @@ export function CartPageClient() {
             </div>
           </div>
         )}
+
+        <FreeGiftNotice amountUsd={afterDiscount} />
 
         <dl className="summary-breakdown" aria-label="Cost breakdown">
           <div className="summary-row">
