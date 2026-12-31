@@ -1,7 +1,7 @@
 import { sendEmail, type SendEmailResult } from "./email";
 import { getSiteConfig } from "./site-config";
 
-// Emails to customers about their order or booking (confirmations, status
+// Emails to customers about their order (confirmations, status
 // updates). A hidden copy (BCC) goes to the shop when that is switched on in
 // Admin → Settings (empty address = the Support Email), and replies go to the
 // Support Email.

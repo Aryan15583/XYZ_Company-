@@ -3,7 +3,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { pageMetadata } from "@/lib/seo";
 import { getStoreRating } from "@/lib/ratings";
-import { offeredPayments, paymentMethodsText } from "@/lib/payment-methods";
+import { offeredPayments } from "@/lib/payment-methods";
 import { getSiteConfig } from "@/lib/site-config";
 import { Icon } from "@/components/Icon";
 
