@@ -292,7 +292,7 @@ export default function AdminSettingsPage() {
             Your session is a secure, HTTP-only, SameSite=Strict cookie that expires after 8 hours, and is
             immediately invalidated if you sign out other sessions.<br />
             Login codes and attempts are rate-limited, and repeated wrong codes lock out the offending IP.<br />
-            All data is stored in the SQLite database via Prisma — see <code>prisma/schema.prisma</code>.
+            All data is stored in the Postgres database via Prisma — see <code>prisma/schema.prisma</code>.
           </p>
         </div>
       </div>
