@@ -4,11 +4,11 @@ Online shop for Arvina Crystal. The structure is copied from the Arise Numero
 site and repurposed as a products-only store (no bookings or numerology).
 
 - **`webapp/`** — the real site: Next.js + Postgres, with shop, cart, checkout
-  (Cashfree / PayPal / bank transfer / COD), order tracking, reviews,
+  (Razorpay / Cashfree / PayPal / bank transfer / COD), order tracking, reviews,
   wishlist, newsletter and an admin panel. Start with
   [webapp/README.md](webapp/README.md) and [webapp/DEPLOY.md](webapp/DEPLOY.md).
-- **Root `*.html`, `main.js`, `styles.css`** — the older static version,
-  published to GitHub Pages by `.github/workflows/static.yml`.
+- **Root `*.html`, `main.js`, `styles.css`** — the older static version
+  (no longer published; the live shop is the Vercel deployment of `webapp/`).
 - **`src/`** — the older Express + SQLite backend for the static version
   (see [SETUP.md](SETUP.md)).
 
