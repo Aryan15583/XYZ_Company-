@@ -25,8 +25,8 @@ export default function NotFound() {
           </form>
 
           <div className="notfound-links">
-            <Link href="/shop" className="btn btn-outline">Shop all products</Link>
-            <Link href="/contact" className="btn btn-outline">Contact us</Link>
+            <Link href="/shop" className="btn btn-outline">Shop all</Link>
+            <Link href="/guides" className="btn btn-outline">Crystal guides</Link>
             <Link href="/" className="btn btn-ghost">Home</Link>
             <Link href="/contact" className="btn btn-ghost">Contact us</Link>
           </div>

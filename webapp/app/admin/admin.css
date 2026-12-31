@@ -9,9 +9,9 @@
 .admin-scope {
   --gold:        #f4b400;
   --gold-light:  #ffdab9;
-  --gold-dark:   #b87333;
+  --gold-dark:   #8a5a00; /* text-safe gold (WCAG AA on white) */
   --deep:        #191933;
-  --bg:          #191933;
+  --bg:          #f3f5f9;
   --bg-card:     #ffffff;
   --bg-sidebar:  #191933;
   --text:        #191933;
@@ -41,6 +41,7 @@
     --text-muted: #8fa1b3;
     --border:     #3d4d66;
     --bg-sidebar: #0d0d20;
+    --gold-dark:  #ffdab9; /* gold text needs the light shade on dark cards */
   }
 }
 
@@ -234,7 +235,7 @@
 .admin-scope .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 8px; border: 1.5px solid transparent; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: all 0.15s; white-space: nowrap; text-decoration: none; }
 .admin-scope .btn-primary { background: var(--gold); color: #191933; border-color: var(--gold); }
 .admin-scope .btn-primary:hover { background: var(--gold-light); }
-.admin-scope .btn-outline { background: transparent; color: var(--gold); border-color: var(--gold); }
+.admin-scope .btn-outline { background: transparent; color: var(--gold-dark); border-color: var(--gold); }
 .admin-scope .btn-outline:hover { background: var(--gold); color: #191933; }
 .admin-scope .btn-ghost { background: transparent; color: var(--text-muted); border-color: var(--border); }
 .admin-scope .btn-ghost:hover { background: var(--border); color: var(--text); }

@@ -4914,3 +4914,49 @@ html.lenis, html.lenis body { scroll-behavior: auto !important; }
   .coupon-form { flex-wrap: wrap; }
   .coupon-form .btn { flex: 1 1 100%; }
 }
+
+/* ── UI fixes (Dec 2026) ─────────────────────────────────────────────── */
+/* Gold text that sits on a light background: the bright brand yellow is too
+   pale to read on white in light mode, so light mode uses a deep gold. */
+:root { --gold-text: #8a5a00; }
+:root[data-theme="dark"] { --gold-text: #f4b400; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --gold-text: #f4b400; } }
+.step-active .step-label,
+.payment-tab.active,
+.contact-info-list a,
+.price-main--request { color: var(--gold-text); }
+
+/* The soft glow behind the product photo must not make the page scroll
+   sideways (it reached past the edge at tablet-landscape widths). clip, not
+   hidden, so the sticky gallery keeps working. */
+.product-detail { overflow-x: clip; }
+
+/* Tables on policy pages fit small phones: tighter cells, and if a table is
+   still too wide it scrolls inside itself instead of moving the page. */
+@media (max-width: 600px) {
+  .legal-table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .legal-table th, .legal-table td { padding: var(--space-2) var(--space-3); }
+  .legal-table th { font-size: 0.7rem; letter-spacing: 0.03em; }
+}
+/* Checkout header on phones: lock icon only, back button on one line. */
+.site-header--checkout .btn-sm { white-space: nowrap; }
+@media (max-width: 480px) {
+  .checkout-header-secure .icon { width: 20px; height: 20px; }
+  .checkout-secure-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+/* Mobile menu: hidden completely while closed (no shadow peeking in at the edge). */
+.mnav-panel { visibility: hidden; box-shadow: none; transition: transform 0.45s cubic-bezier(.2, .8, .2, 1), visibility 0s linear 0.45s; }
+.mnav.is-open .mnav-panel { visibility: visible; box-shadow: -30px 0 60px -20px rgba(0, 0, 0, 0.5); transition: transform 0.45s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
+/* 404 page: four equal buttons in a tidy 2×2 grid. */
+.notfound-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); max-width: 460px; margin-inline: auto; }
+.notfound-links .btn { width: 100%; justify-content: center; text-align: center; white-space: normal; }
+/* Footer on phones: brand on top, link lists side by side (much shorter page). */
+@media (max-width: 768px) {
+  .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); }
+  .footer-brand { grid-column: 1 / -1; }
+}
+/* Rudraksha guide banner is dark in both themes: keep its label and outline
+   button light (they were dark-on-dark in light mode). */
+.guide-hero--rudraksha .eyebrow { color: #ffdab9; background: rgba(255, 218, 185, 0.14); }
+.guide-hero--rudraksha .btn.btn-outline--light { color: #fdfdfd; border-color: rgba(253, 253, 253, 0.6); background: transparent; }
+.guide-hero--rudraksha .btn.btn-outline--light:hover { background: #fdfdfd; color: #191933; border-color: #fdfdfd; }

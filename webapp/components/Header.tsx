@@ -54,7 +54,7 @@ export function Header({ variant = "default" }: { variant?: "default" | "checkou
 
         {variant === "checkout" ? (
           <div className="checkout-header-secure" aria-label="Secure checkout indicator">
-            <Icon name="lock" size={16} /> Secure Checkout
+            <Icon name="lock" size={16} /> <span className="checkout-secure-text">Secure Checkout</span>
           </div>
         ) : (
           <nav className="main-nav" role="navigation" aria-label="Main navigation">
